@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://agomancaheritage.com/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://agomancaheritage.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agomancaheritage.com/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agomancaheritage.com/" />
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-incisione-restaurata.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-colorata-a-mano.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-ricostruzione-fotorealistica.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-hero.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://agomancaheritage.com/en</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://agomancaheritage.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agomancaheritage.com/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agomancaheritage.com/" />
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-incisione-restaurata.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-colorata-a-mano.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-ricostruzione-fotorealistica.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-hero.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://agomancaheritage.com/privacy</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://agomancaheritage.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agomancaheritage.com/privacy-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agomancaheritage.com/privacy" />
+  </url>
+  <url>
+    <loc>https://agomancaheritage.com/privacy-en</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://agomancaheritage.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agomancaheritage.com/privacy-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agomancaheritage.com/privacy" />
+  </url>
+  <url>
+    <loc>https://agomancaheritage.com/commissioni</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://agomancaheritage.com/commissioni" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agomancaheritage.com/commissions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agomancaheritage.com/commissioni" />
+  </url>
+  <url>
+    <loc>https://agomancaheritage.com/pianta-buonsignori</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-incisione-restaurata.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-colorata-a-mano.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-hero.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/duomo-firenze-1584-buonsignori.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/duomo-firenze-1584-ricostruzione.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="it" href="https://agomancaheritage.com/pianta-buonsignori" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agomancaheritage.com/buonsignori-map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agomancaheritage.com/pianta-buonsignori" />
+  </url>
+  <url>
+    <loc>https://agomancaheritage.com/commissions</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://agomancaheritage.com/commissioni" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agomancaheritage.com/commissions" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agomancaheritage.com/commissioni" />
+  </url>
+  <url>
+    <loc>https://agomancaheritage.com/buonsignori-map</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-incisione-restaurata.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-colorata-a-mano.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/firenze-1584-hero.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/duomo-firenze-1584-buonsignori.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/duomo-firenze-1584-ricostruzione.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="it" href="https://agomancaheritage.com/pianta-buonsignori" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agomancaheritage.com/buonsignori-map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agomancaheritage.com/pianta-buonsignori" />
+  </url>
+  <url>
+    <loc>https://agomancaheritage.com/fiesole</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/fiesole/teatro-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/fiesole/tempio-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/fiesole/frigidarium-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/fiesole/terme-04.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="it" href="https://agomancaheritage.com/fiesole" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agomancaheritage.com/fiesole-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agomancaheritage.com/fiesole" />
+  </url>
+  <url>
+    <loc>https://agomancaheritage.com/fiesole-en</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/fiesole/teatro-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/fiesole/tempio-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/fiesole/frigidarium-05.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://agomancaheritage.com/assets/fiesole/terme-04.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="it" href="https://agomancaheritage.com/fiesole" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agomancaheritage.com/fiesole-en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agomancaheritage.com/fiesole" />
+  </url>
+</urlset>

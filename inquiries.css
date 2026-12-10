@@ -1,0 +1,26 @@
+.map-source{margin-block:9px 0;font-size:11px;color:var(--muted);line-height:1.5}
+#map-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#dedccd;pointer-events:none;z-index:1;padding:2%;box-sizing:border-box}
+#map-poster[hidden],#map-retry[hidden]{display:none}
+.map-status,.map-controls,.map-bottom{z-index:3}
+#map-retry{position:absolute;z-index:4;left:50%;top:55%;transform:translateX(-50%);background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:12px 22px;border-radius:4px;cursor:pointer}
+a.viewer-print-status{cursor:pointer;text-underline-offset:3px}
+.inquiry{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);min-width:0}
+.inquiry h3{font:normal clamp(24px,2.3vw,34px)/1.16 var(--serif);margin:0 0 10px;letter-spacing:-.02em}
+.inquiry p{font-size:15px;line-height:1.5;margin:8px 0}
+.inquiry .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.form-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.form-field:has(textarea){grid-column:1/-1}
+.inquiry label,.inquiry .form-field span,.inquiry .consent span,.inquiry .form-note span,.inquiry button span{letter-spacing:normal;text-transform:none;color:inherit;font:inherit}
+.inquiry label,.inquiry .form-note{font-size:13px;line-height:1.45}
+.inquiry input:not([type=checkbox]),.inquiry select,.inquiry textarea{width:100%;min-width:0;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--paper);border:1px solid #929889;border-radius:3px;padding:8px 10px;box-sizing:border-box}
+.inquiry textarea{resize:vertical}
+.inquiry .consent{display:flex;align-items:flex-start;gap:9px}
+.inquiry input[type=checkbox]{margin-top:2px;width:18px;height:18px;flex:none;accent-color:var(--rust)}
+.inquiry a{font:inherit;text-underline-offset:3px}
+.inquiry .solid-button{margin:14px 0 0;cursor:pointer}
+.inquiry .solid-button:disabled{opacity:.6;cursor:wait}
+.inquiry :focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.inquiry .form-status:empty{display:none}
+@media(max-width:500px){.inquiry .field-grid{grid-template-columns:1fr}.inquiry h3{font-size:27px}}
+
+.print-interest .print-preview-link{font-size:1rem;color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
