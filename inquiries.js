@@ -1,7 +1,7 @@
 'use strict';
-// Moduli inviati tramite Web3Forms: le richieste arrivano per email a agomancaheritage@gmail.com.
-const FORM_ENDPOINT='https://api.web3forms.com/submit';
-const FORM_ACCESS_KEY='WEB3FORMS_ACCESS_KEY';
+// Moduli inviati tramite FormSubmit (formsubmit.co): le richieste arrivano per email a agomancaheritage@gmail.com.
+// Per cambiare servizio basta modificare FORM_ENDPOINT (e il formato della risposta più sotto).
+const FORM_ENDPOINT='https://formsubmit.co/ajax/agomancaheritage@gmail.com';
 document.querySelectorAll('form.inquiry').forEach(form=>{
  let lastPayload='',requestId='';
  form.addEventListener('submit',async event=>{
@@ -17,9 +17,9 @@ document.querySelectorAll('form.inquiry').forEach(form=>{
    if(data.website){form.reset();status.textContent=t(form.dataset.kind==='prints'?'printOk':'contactOk');return;}
    delete data.website;
    const kindLabel=form.dataset.kind==='prints'?'Interesse stampe':'Contatto dal sito';
-   const body=Object.assign({access_key:FORM_ACCESS_KEY,subject:`[agomancaheritage.com] ${kindLabel} — ${data.name||''}`,from_name:'agomancaheritage.com',replyto:data.email,modulo:form.dataset.kind,inviato_il:new Date().toISOString()},data);
+   const body=Object.assign({_subject:`[agomancaheritage.com] ${kindLabel} — ${data.name||''}`,_template:'table',_replyto:data.email,modulo:form.dataset.kind,inviato_il:new Date().toISOString()},data);
    const response=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:abort.signal});const result=await response.json();
-   if(!response.ok||result.success!==true){status.textContent=t(response.status===429?'formLimit':'formFail');return;}
+   if(!response.ok||String(result.success)!=='true'){status.textContent=t(response.status===429?'formLimit':'formFail');return;}
    form.reset();lastPayload='';requestId='';status.textContent=t(form.dataset.kind==='prints'?'printOk':'contactOk');
   }catch{status.textContent=t('formFail');}finally{clearTimeout(timer);button.disabled=false;}
  });
