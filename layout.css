@@ -49,16 +49,8 @@
 /* Informational print availability: deliberately not an interactive control. */
 .print-coming-soon{display:inline-block;margin-top:10px;padding:8px 0;color:var(--rust);font-size:12px;font-weight:600;letter-spacing:.06em;cursor:default}.viewer-print-status{display:block;width:fit-content;margin:10px auto 0;font-size:11px;color:var(--muted);cursor:default}@media(max-width:740px){.viewer-print-status{font-size:10px;margin-top:8px}}
 
-/* Mobile: la mappa è la prima cosa che si vede; banner statistiche più compatto (dic 2026) */
+/* Mobile: banner statistiche più compatto (dic 2026) */
 @media(max-width:740px){
-main#main:has(>.featured){display:flex;flex-direction:column}
-main#main:has(>.featured)>*{order:10}
-main#main>.featured{order:1}
-main#main>.map-source{order:2}
-main#main>.map-heading{order:3;margin-top:18px}
-main#main>.print-invitation{order:4}
-main#main>.intro{order:5}
-main#main>.intro .text-link[href="#progetto"]{display:none}
 .analytics-consent{padding:14px 16px;font-size:12px;line-height:1.5;max-height:42vh}
 .analytics-consent h2{font-size:18px;margin-bottom:6px}
 .analytics-consent p{margin-bottom:6px}
