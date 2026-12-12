@@ -3,6 +3,21 @@
 // Per cambiare servizio basta modificare FORM_ENDPOINT / FORM_ACCESS_KEY (e il formato della risposta più sotto).
 const FORM_ENDPOINT='https://api.web3forms.com/submit';
 const FORM_ACCESS_KEY='3972e255-1f51-4253-a932-0529682fcdbf'; // chiave pubblica, si può tenere nel codice
+// Nell'email le scelte arrivano in italiano e per esteso (non come codici).
+const EMAIL_LABELS={name:'Nome',email:'email',version:'Versione',format:'Formato',paper:'Carta',use:'Utilizzo',country:'Paese di consegna',type:'Tipo di richiesta',message:'Messaggio',consent:'Consenso',language:'Lingua del sito',source:'Provenienza',request_id:'ID richiesta',informativa:'Informativa accettata'};
+function readable(form,data){
+ const it=(typeof translations!=='undefined'&&translations.it)||{};
+ const out={};
+ for(const [key,value] of Object.entries(data)){
+  let v=value;
+  const field=form.elements.namedItem(key);
+  if(field&&field.tagName==='SELECT'&&value!==''){const opt=[...field.options].find(o=>o.value===value);if(opt)v=(opt.dataset.i18n&&it[opt.dataset.i18n])||opt.textContent.trim();}
+  if(key==='consent')v=value?'Sì':'No';
+  if(key==='language')v=({it:'Italiano',en:'Inglese'})[value]||value;
+  out[EMAIL_LABELS[key]||key]=(v===''||v==null)?'—':String(v).replace(/<[^>]*>/g,'');
+ }
+ return out;
+}
 document.querySelectorAll('form.inquiry').forEach(form=>{
  let lastPayload='',requestId='';
  form.addEventListener('submit',async event=>{
@@ -20,7 +35,7 @@ document.querySelectorAll('form.inquiry').forEach(form=>{
    delete data.website;
    if(form.dataset.kind==='prints')data.informativa='2026-12-12';
    const kindLabel=form.dataset.kind==='prints'?'Interesse stampe':'Contatto dal sito';
-   const body=Object.assign({access_key:FORM_ACCESS_KEY,botcheck,subject:`[agomancaheritage.com] ${kindLabel} — ${data.name||''}`,from_name:'agomancaheritage.com',replyto:data.email,modulo:form.dataset.kind,inviato_il:new Date().toISOString()},data);
+   const body=Object.assign({access_key:FORM_ACCESS_KEY,botcheck,subject:`[agomancaheritage.com] ${kindLabel} — ${data.name||''}`,from_name:'agomancaheritage.com',replyto:data.email,Modulo:form.dataset.kind==='prints'?'Interesse stampe':'Contatto',Inviato:new Date().toLocaleString('it-IT',{timeZone:'Europe/Rome'})},readable(form,data));
    const response=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:abort.signal});const result=await response.json();
    if(!response.ok||String(result.success)!=='true'){status.textContent=t(response.status===429?'formLimit':'formFail');return;}
    form.reset();lastPayload='';requestId='';status.textContent=t(form.dataset.kind==='prints'?'printOk':'contactOk');
