@@ -105,7 +105,7 @@
   function once(name,params={}){if(!active||seen.has(name))return;seen.add(name);track(name,params);}
   document.addEventListener('click',event=>{
     const el=event.target.closest('button,a');if(!el)return;
-    if(el.matches('[data-print-interest]'))track('print_interest',{destination:el.getAttribute('href')?.startsWith('mailto:')?'email':'etsy'});
+    if(el.matches('[data-print-interest]'))track('print_interest',{destination:el.getAttribute('href')?.startsWith('mailto:')?'email':'shopify'});
     if(el.matches('[data-project-interest]'))track('project_interest',{method:'email'});
     if(el.matches('[data-print-discover]'))track('print_discover');
     if(el.matches('[data-mode]'))track('map_mode',{mode:el.dataset.mode});
