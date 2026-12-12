@@ -15,10 +15,12 @@ document.querySelectorAll('form.inquiry').forEach(form=>{
   data.request_id=requestId;button.disabled=true;status.textContent=t('sending');
   const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);
   try{
-   if(data.website){form.reset();status.textContent=t(form.dataset.kind==='prints'?'printOk':'contactOk');return;}
+   const botcheck=data.website||'';
+   if(botcheck){form.reset();status.textContent=t(form.dataset.kind==='prints'?'printOk':'contactOk');return;}
    delete data.website;
+   if(form.dataset.kind==='prints')data.informativa='2026-12-12';
    const kindLabel=form.dataset.kind==='prints'?'Interesse stampe':'Contatto dal sito';
-   const body=Object.assign({access_key:FORM_ACCESS_KEY,subject:`[agomancaheritage.com] ${kindLabel} — ${data.name||''}`,from_name:'agomancaheritage.com',replyto:data.email,modulo:form.dataset.kind,inviato_il:new Date().toISOString()},data);
+   const body=Object.assign({access_key:FORM_ACCESS_KEY,botcheck,subject:`[agomancaheritage.com] ${kindLabel} — ${data.name||''}`,from_name:'agomancaheritage.com',replyto:data.email,modulo:form.dataset.kind,inviato_il:new Date().toISOString()},data);
    const response=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:abort.signal});const result=await response.json();
    if(!response.ok||String(result.success)!=='true'){status.textContent=t(response.status===429?'formLimit':'formFail');return;}
    form.reset();lastPayload='';requestId='';status.textContent=t(form.dataset.kind==='prints'?'printOk':'contactOk');
