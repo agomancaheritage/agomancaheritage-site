@@ -51,8 +51,8 @@
 
 /* Mobile: la mappa è la prima cosa che si vede; banner statistiche più compatto (dic 2026) */
 @media(max-width:740px){
-main#main{display:flex;flex-direction:column}
-main#main>*{order:10}
+main#main:has(>.featured){display:flex;flex-direction:column}
+main#main:has(>.featured)>*{order:10}
 main#main>.featured{order:1}
 main#main>.map-source{order:2}
 main#main>.map-heading{order:3;margin-top:18px}
