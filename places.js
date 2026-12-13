@@ -36,7 +36,7 @@
   document.addEventListener('languagechange', () => { renderToggle(); if (selected) openCard(selected); });
 
   function load() {
-    if (!loading) loading = fetch('assets/luoghi-notabili.json?v=20261213c')
+    if (!loading) loading = fetch('assets/luoghi-notabili.json?v=20261213d')
       .then(r => r.json()).then(json => { data = json; scheduleDraw(); }).catch(() => { loading = null; });
     return loading;
   }
@@ -58,7 +58,7 @@
     }
     return {alpha: Math.max(0, Math.min(1, blend - 1)), from: 0, to: width};
   }
-  function radius() { const w = metadata.width * scale; return w < 3400 ? 3.5 : w < 7000 ? 11 : 13; }
+  function radius() { const w = metadata.width * scale; return w < 3400 ? 3 : w < 7000 ? 9.5 : 11; }
   function screenPos(m) { return {x: originX + m.x * metadata.width * scale, y: originY + m.y * metadata.height * scale}; }
 
   window.drawPlaces = function () {
@@ -73,12 +73,12 @@
     ctx.beginPath(); ctx.rect(region.from, 0, region.to - region.from, height); ctx.clip();
     ctx.globalAlpha = region.alpha;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = `${r < 12 ? 11 : 12.5}px 'Libre Caslon Display', Georgia, serif`;
+    ctx.font = `${r < 10 ? 9.5 : 10.5}px 'Libre Caslon Display', Georgia, serif`;
     for (const m of data.markers) {
       const p = screenPos(m);
       if (p.x < region.from - r || p.x > region.to + r || p.y < -r || p.y > height + r) continue;
       const active = m === hover || m === selected;
-      const rr = active && showNumber ? r + 2 : r;
+      const rr = active && showNumber ? r + 1.5 : r;
       ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, Math.PI * 2);
       ctx.fillStyle = m.f ? 'rgba(232,238,226,.94)' : 'rgba(246,242,232,.94)';
       ctx.fill();
