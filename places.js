@@ -23,8 +23,8 @@
   area.appendChild(card);
 
   const label = key => ({
-    it: {toggle: 'Luoghi notabili', fort: 'Fortezza da Basso · legenda interna', manual: 'Posizione indicativa', close: 'Chiudi', only: 'Visibili sulla ricostruzione'},
-    en: {toggle: 'Notable places', fort: 'Fortezza da Basso · internal key', manual: 'Approximate position', close: 'Close', only: 'Shown on the reconstruction'}
+    it: {toggle: 'Luoghi notabili', fort: 'Fortezza da Basso · legenda interna', manual: 'Posizione indicativa', close: 'Chiudi', only: 'Visibili sulla ricostruzione', src: 'Fonte:'},
+    en: {toggle: 'Notable places', fort: 'Fortezza da Basso · internal key', manual: 'Approximate position', close: 'Close', only: 'Shown on the reconstruction', src: 'Source:'}
   }[typeof currentLanguage === 'string' && currentLanguage === 'en' ? 'en' : 'it'][key]);
 
   function renderToggle() {
@@ -36,7 +36,7 @@
   document.addEventListener('languagechange', () => { renderToggle(); if (selected) openCard(selected); });
 
   function load() {
-    if (!loading) loading = fetch('assets/luoghi-notabili.json?v=20261213d')
+    if (!loading) loading = fetch('assets/luoghi-notabili.json?v=20261213e')
       .then(r => r.json()).then(json => { data = json; scheduleDraw(); }).catch(() => { loading = null; });
     return loading;
   }
@@ -84,9 +84,9 @@
       ctx.fill();
       ctx.lineWidth = active ? 2.2 : 1.3;
       ctx.setLineDash(m.m ? [3, 2.5] : []);
-      ctx.strokeStyle = m.note ? '#a2482a' : m.f ? '#3f5f4a' : '#253b32';
+      ctx.strokeStyle = (m.note || m.alt) ? '#a2482a' : m.f ? '#3f5f4a' : '#253b32';
       ctx.stroke(); ctx.setLineDash([]);
-      if (showNumber) { ctx.fillStyle = m.note ? '#8c3a20' : '#1f2a24'; ctx.fillText(String(m.n), p.x, p.y + 0.5); }
+      if (showNumber) { ctx.fillStyle = (m.note || m.alt) ? '#8c3a20' : '#1f2a24'; ctx.fillText(String(m.n), p.x, p.y + 0.5); }
     }
     ctx.restore();
   };
@@ -109,6 +109,7 @@
   function info(m) {
     const en = isEn(), note = en ? (m.note_en || m.note) : m.note;
     if (m.f) return {title: (en ? data.fortezza_en : data.fortezza)[m.n] || '', sub: label('fort'), desc: '', leg: '', note};
+    if (m.alt) return {title: (en ? m.alt.t_en : m.alt.t) || m.alt.t, leg: '', desc: (en ? m.alt.d_en : m.alt.d) || m.alt.d, sub: '', note: ''};
     const e = data.luoghi[m.n] || {};
     return {title: (en ? e.id_en : e.id) || e.id || '', leg: e.leg || '', desc: (en ? e.d_en : e.d) || e.d || '', sub: '', note};
   }
@@ -123,7 +124,8 @@
       `<h3>${esc(i.title)}</h3>` +
       (i.desc ? `<p>${esc(i.desc)}</p>` : '') +
       (m.m ? `<p class="places-note">${label('manual')}</p>` : '') +
-      (i.note ? `<p class="places-note">${esc(i.note)}</p>` : '');
+      (i.note ? `<p class="places-note">${esc(i.note)}</p>` : '') +
+      (m.f ? '' : `<p class="places-src">${label('src')} <a href="https://cds.library.brown.edu/projects/florentine_gazetteer/" target="_blank" rel="noopener">Online Gazetteer of Sixteenth Century Florence</a> (R. Burr Litchfield, Brown University)</p>`);
     card.hidden = false;
     card.querySelector('.places-close').addEventListener('click', closeCard);
     scheduleDraw();
