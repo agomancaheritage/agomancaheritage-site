@@ -14,10 +14,23 @@ let frame = 0, previousFocus, tileFailure = false;
 const tiles = new Map();
 const pointers = new Map();
 const layers = [
-  {name: 'BN', tiles: 'tiles-bn-master20k', overview: 'firenze-1584-incisione-restaurata.webp'},
-  {name: 'Colore', tiles: 'tiles-colore-final20k', overview: 'firenze-1584-colorata-a-mano.webp'},
-  {name: 'Ricostruzione', tiles: 'tiles-photo-20261118', overview: 'firenze-1584-ricostruzione-fotorealistica.webp'}
+  {name: 'BN', key: 'bn', tiles: 'tiles-bn-15k', overview: 'firenze-1584-incisione-restaurata.webp'},
+  {name: 'Colore', key: 'colore', tiles: 'tiles-colore-15k', overview: 'firenze-1584-colorata-a-mano.webp'},
+  {name: 'Ricostruzione', key: 'photo', tiles: 'tiles-photo-15k', overview: 'firenze-1584-ricostruzione-fotorealistica.webp'}
 ];
+// Tiles are stored with their 128 px blocks shuffled; rebuild each one once after loading.
+const TILE_SALT='amh-1584',TILE_BLOCK=128;
+function tileSeed(text){let h=0x811c9dc5;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h;}
+function tileOrder(key,count){let a=tileSeed(TILE_SALT+key);const next=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};const order=[...Array(count).keys()];for(let i=count-1;i>0;i--){const j=Math.floor(next()*(i+1));[order[i],order[j]]=[order[j],order[i]];}return order;}
+function rebuildTile(image,key){
+  const w=image.naturalWidth,h=image.naturalHeight,nx=Math.floor(w/TILE_BLOCK),ny=Math.floor(h/TILE_BLOCK),n=nx*ny;
+  const surface=document.createElement('canvas');surface.width=w;surface.height=h;
+  const ctx=surface.getContext('2d');ctx.drawImage(image,0,0);
+  if(n<2)return surface;
+  const order=tileOrder(key,n);
+  for(let i=0;i<n;i++){const s=order[i];ctx.drawImage(image,(i%nx)*TILE_BLOCK,Math.floor(i/nx)*TILE_BLOCK,TILE_BLOCK,TILE_BLOCK,(s%nx)*TILE_BLOCK,Math.floor(s/nx)*TILE_BLOCK,TILE_BLOCK,TILE_BLOCK);}
+  return surface;
+}
 let blend = 2, viewMode = 'blend', split = .5, comparison = [0,2], tileRevision = 0;
 const layerBuffers = layers.map(layer => {
   const image = new Image();
@@ -126,7 +139,7 @@ function requestTile(layer, level, x, y) {
   tiles.set(key, tile);
   const settle=ready=>{clearTimeout(tile.timer);tile.ready=ready;tile.failed=!ready;tileRevision++;scheduleDraw();};
   tile.timer=setTimeout(()=>settle(false),12000);
-  tile.image.onload=()=>settle(true);tile.image.onerror=()=>settle(false);
+  tile.image.onload=()=>{try{tile.surface=rebuildTile(tile.image,`${layers[layer].key}/${level}/${x}_${y}`);settle(true);}catch{settle(false);}};tile.image.onerror=()=>settle(false);
   tile.image.src = `assets/${layers[layer].tiles}/${level}/${x}_${y}.webp`;
   return tile;
 }
@@ -157,7 +170,7 @@ function renderLayer(index, view) {
     if(tile.ready){
       ready++;
       const dx=originX+x*view.size*view.factorX,dy=originY+y*view.size*view.factorY;
-      ctx.drawImage(tile.image,dx,dy,tile.image.width*view.factorX+.25,tile.image.height*view.factorY+.25);
+      ctx.drawImage(tile.surface,dx,dy,tile.surface.width*view.factorX+.25,tile.surface.height*view.factorY+.25);
     }else if(!tile.failed)pending++;else failed++;
   }
   buffer.pending=pending;buffer.failed=failed;buffer.painted=ready>0||buffer.image.naturalWidth>0;buffer.signature=signature;
@@ -183,6 +196,7 @@ function draw() {
     if(alpha>0){context.globalAlpha=alpha;context.drawImage(buffers[upper].surface,0,0);context.globalAlpha=1;}
     pending=buffers[lower].pending+(alpha>0?buffers[upper].pending:0);
   }
+  if(typeof drawPlaces==='function')drawPlaces();
   const cacheLimit=width<600?64:150;
   if(tiles.size>cacheLimit){
     const candidates=[...tiles].filter(([,tile])=>tile.ready||tile.failed).sort((a,b)=>a[1].used-b[1].used);
