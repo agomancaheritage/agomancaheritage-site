@@ -23,11 +23,20 @@
   area.appendChild(card);
 
   const label = key => ({
-    it: {toggle: 'Luoghi notabili', fort: 'Fortezza da Basso · legenda interna', manual: 'Posizione indicativa', close: 'Chiudi', only: 'Visibili sulla ricostruzione', src: 'Fonte:'},
-    en: {toggle: 'Notable places', fort: 'Fortezza da Basso · internal key', manual: 'Approximate position', close: 'Close', only: 'Shown on the reconstruction', src: 'Source:'}
+    it: {toggle: 'Luoghi notabili', fort: 'Fortezza da Basso · legenda interna', manual: 'Posizione indicativa', close: 'Chiudi', only: 'Visibili sulla ricostruzione', credit: 'Identificazione dei luoghi notabili: R. Burr Litchfield,', creditEnd: ', Brown University.'},
+    en: {toggle: 'Notable places', fort: 'Fortezza da Basso · internal key', manual: 'Approximate position', close: 'Close', only: 'Shown on the reconstruction', credit: 'Identification of the notable places: R. Burr Litchfield,', creditEnd: ', Brown University.'}
   }[typeof currentLanguage === 'string' && currentLanguage === 'en' ? 'en' : 'it'][key]);
 
+  const credit = document.createElement('p');
+  credit.className = 'places-credit';
+  const dock = document.querySelector('.transition-dock');
+  if (dock) dock.insertBefore(credit, dock.querySelector('.viewer-print-status'));
+  function renderCredit() {
+    credit.innerHTML = `* ${label('credit')} <a href="https://cds.library.brown.edu/projects/florentine_gazetteer/" target="_blank" rel="noopener">Online Gazetteer of Sixteenth Century Florence</a>${label('creditEnd')}`;
+    credit.hidden = !enabled;
+  }
   function renderToggle() {
+    renderCredit();
     toggle.innerHTML = `<span class="places-dot" aria-hidden="true"></span>${label('toggle')}`;
     toggle.setAttribute('aria-pressed', String(enabled));
     toggle.title = label('only');
@@ -36,7 +45,7 @@
   document.addEventListener('languagechange', () => { renderToggle(); if (selected) openCard(selected); });
 
   function load() {
-    if (!loading) loading = fetch('assets/luoghi-notabili.json?v=20261213e')
+    if (!loading) loading = fetch('assets/luoghi-notabili.json?v=20261213f')
       .then(r => r.json()).then(json => { data = json; scheduleDraw(); }).catch(() => { loading = null; });
     return loading;
   }
@@ -121,11 +130,10 @@
       `<button type="button" class="places-close" aria-label="${label('close')}">×</button>` +
       `<p class="places-num">${m.n}${i.leg ? ` · <em>${esc(i.leg)}</em>` : ''}</p>` +
       (i.sub ? `<p class="places-sub">${esc(i.sub)}</p>` : '') +
-      `<h3>${esc(i.title)}</h3>` +
+      `<h3>${esc(i.title)}${m.f ? '' : '<sup class="places-ast">*</sup>'}</h3>` +
       (i.desc ? `<p>${esc(i.desc)}</p>` : '') +
       (m.m ? `<p class="places-note">${label('manual')}</p>` : '') +
-      (i.note ? `<p class="places-note">${esc(i.note)}</p>` : '') +
-      (m.f ? '' : `<p class="places-src">${label('src')} <a href="https://cds.library.brown.edu/projects/florentine_gazetteer/" target="_blank" rel="noopener">Online Gazetteer of Sixteenth Century Florence</a> (R. Burr Litchfield, Brown University)</p>`);
+      (i.note ? `<p class="places-note">${esc(i.note)}</p>` : '');
     card.hidden = false;
     card.querySelector('.places-close').addEventListener('click', closeCard);
     scheduleDraw();

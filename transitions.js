@@ -1,6 +1,6 @@
 'use strict';
 const blendSlider=document.querySelector('#blend-slider');
-const viewerPlay=document.querySelector('#viewer-play');
+const viewerPlay=document.querySelector('#viewer-play')||document.createElement('button');
 const heroPlay=document.querySelector('#hero-play');
 const divider=document.querySelector('#compare-divider');
 const splitHandle=document.querySelector('#split-handle');
