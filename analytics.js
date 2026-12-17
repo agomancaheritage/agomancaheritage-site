@@ -119,6 +119,30 @@
   document.querySelector('#blend-slider')?.addEventListener('change',()=>once('map_blend'));
   document.querySelector('#split-handle')?.addEventListener('pointerup',()=>once('map_compare_drag'));
   document.querySelector('#compare-pair')?.addEventListener('change',event=>track('map_compare_pair',{pair:event.target.value}));
+
+  // Image save intent: right click, drag and long press on images, map and comparison stages.
+  const imgZone='img,canvas,picture,.f-stage,.pair-stage,.map-area,.h-compare,.h-stage,.featured';
+  const intents=new Set();
+  function imageName(el){
+    const img=el.matches('img')?el:el.querySelector('img');
+    if(el.matches('canvas')||el.closest('.map-area'))return 'mappa-firenze-1584';
+    const src=img?.currentSrc||img?.getAttribute('src')||img?.dataset.src||'';
+    return (src.split('/').pop()||'sconosciuta').split('?')[0].slice(0,80);
+  }
+  function intent(target,action){
+    const zone=target instanceof Element&&target.closest(imgZone);if(!zone)return;
+    const image=imageName(zone);const key=action+'|'+image;
+    if(intents.has(key))return;intents.add(key);
+    track('image_save_intent',{action,image,page:location.pathname});
+  }
+  document.addEventListener('contextmenu',e=>intent(e.target,'right_click'),true);
+  document.addEventListener('dragstart',e=>intent(e.target,'drag'),true);
+  let pressTimer=null;
+  document.addEventListener('touchstart',e=>{
+    clearTimeout(pressTimer);if(e.touches.length!==1)return;const t=e.target;
+    pressTimer=setTimeout(()=>intent(t,'long_press'),650);
+  },{passive:true,capture:true});
+  ['touchend','touchmove','touchcancel'].forEach(n=>document.addEventListener(n,()=>clearTimeout(pressTimer),{passive:true,capture:true}));
   let seconds=0;
   const milestones=new Set();
   setInterval(()=>{
