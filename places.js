@@ -45,7 +45,7 @@
   document.addEventListener('languagechange', () => { renderToggle(); if (selected) openCard(selected); });
 
   function load() {
-    if (!loading) loading = fetch('assets/luoghi-notabili.json?v=20261213h')
+    if (!loading) loading = fetch('assets/luoghi-notabili.json?v=20261226')
       .then(r => r.json()).then(json => { data = json; scheduleDraw(); }).catch(() => { loading = null; });
     return loading;
   }

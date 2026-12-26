@@ -19,6 +19,8 @@ const layers = [
   {name: 'Ricostruzione', key: 'photo', tiles: 'tiles-photo-15k', overview: 'firenze-1584-ricostruzione-fotorealistica.webp'}
 ];
 // Tiles are stored with their 128 px blocks shuffled; rebuild each one once after loading.
+// Change when the map images are replaced, so browsers do not mix old and new tiles.
+const MAP_VERSION='20261226';
 const TILE_SALT='amh-1584',TILE_BLOCK=128;
 function tileSeed(text){let h=0x811c9dc5;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h;}
 function tileOrder(key,count){let a=tileSeed(TILE_SALT+key);const next=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};const order=[...Array(count).keys()];for(let i=count-1;i>0;i--){const j=Math.floor(next()*(i+1));[order[i],order[j]]=[order[j],order[i]];}return order;}
@@ -44,7 +46,7 @@ function getMetadata() {
  return metadata;
 }
 function reportMap(key,retry=false){mapStatusKey=key;statusLabel.textContent=key?t(key):'';retryMap.hidden=!retry;}
-function usePoster(){poster.src=`assets/${layers[2].tiles}/0/0_0.webp`;poster.hidden=false;}
+function usePoster(){poster.src=`assets/${layers[2].tiles}/0/0_0.webp?v=${MAP_VERSION}`;poster.hidden=false;}
 function staticFallback(){clearTimeout(openingTimer);usePoster();reportMap('mapError',true);}
 retryMap.addEventListener('click',()=>{
  for(const [key,tile] of tiles)if(tile.failed)tiles.delete(key);
@@ -140,7 +142,7 @@ function requestTile(layer, level, x, y) {
   const settle=ready=>{clearTimeout(tile.timer);tile.ready=ready;tile.failed=!ready;tileRevision++;scheduleDraw();};
   tile.timer=setTimeout(()=>settle(false),12000);
   tile.image.onload=()=>{try{tile.surface=rebuildTile(tile.image,`${layers[layer].key}/${level}/${x}_${y}`);settle(true);}catch{settle(false);}};tile.image.onerror=()=>settle(false);
-  tile.image.src = `assets/${layers[layer].tiles}/${level}/${x}_${y}.webp`;
+  tile.image.src = `assets/${layers[layer].tiles}/${level}/${x}_${y}.webp?v=${MAP_VERSION}`;
   return tile;
 }
 function visibleTiles() {
@@ -157,7 +159,7 @@ function visibleTiles() {
 }
 function renderLayer(index, view) {
   const buffer=layerBuffers[index];
-  if(!buffer.image.getAttribute('src'))buffer.image.src=`assets/${layers[index].overview}`;
+  if(!buffer.image.getAttribute('src'))buffer.image.src=`assets/${layers[index].overview}?v=${MAP_VERSION}`;
   const signature=[width,height,pixelRatio,scale,originX,originY,tileRevision].join(':');
   if(buffer.signature===signature)return buffer;
   const ctx=buffer.ctx;
