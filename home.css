@@ -92,3 +92,13 @@
 .h-hero-actions .h-btn{flex:1 1 auto}
 .h-lead,.h-studio p{font-size:17px}
 }
+/* Versione snella: azioni e moduli a scomparsa */
+.h-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.h-btn-line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.h-btn-line:hover{background:rgba(32,51,43,.07)}
+.h-collapse{margin-top:28px;max-width:680px}
+.h-js .h-collapse:not(.is-open){display:none}
+.h-collapse-note{margin-bottom:14px}
+.h-contact-inner{}
+.h-contact-inner .h-contact-links{margin:18px 0 6px}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap}

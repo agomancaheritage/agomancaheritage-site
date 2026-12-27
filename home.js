@@ -61,6 +61,22 @@
     setCompare(Number(cSlider.value));
   }
 
+
+  // --- Moduli a scomparsa (commissioni, stampe) ---
+  function openBox(id, focus){
+    const box=document.getElementById(id); if(!box) return;
+    box.classList.add('is-open');
+    document.querySelectorAll('[data-open="'+id+'"]').forEach(b=>b.setAttribute('aria-expanded','true'));
+    if(focus){ const f=box.querySelector('input:not([type=hidden]),select,textarea'); setTimeout(()=>{ box.scrollIntoView({behavior: reduce?'auto':'smooth', block:'start'}); if(f) f.focus({preventScroll:true}); }, 30); }
+  }
+  document.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>{
+    const box=document.getElementById(btn.dataset.open); if(!box) return;
+    if(box.classList.contains('is-open')){ box.classList.remove('is-open'); btn.setAttribute('aria-expanded','false'); }
+    else openBox(btn.dataset.open, true);
+  }));
+  document.querySelectorAll('[data-open-link]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); openBox(a.dataset.openLink, true); }));
+  if(location.hash==='#stampe' || new URLSearchParams(location.search).has('version')) openBox('prints-box', false);
+
   // --- Comparsa delle sezioni ---
   const items = document.querySelectorAll('.h-reveal');
   if(reduce || !('IntersectionObserver' in window)){ items.forEach(el => el.classList.add('is-in')); return; }
