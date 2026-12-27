@@ -20,7 +20,7 @@ const layers = [
 ];
 // Tiles are stored with their 128 px blocks shuffled; rebuild each one once after loading.
 // Change when the map images are replaced, so browsers do not mix old and new tiles.
-const MAP_VERSION='20261226';
+const MAP_VERSION='20261227';
 const TILE_SALT='amh-1584',TILE_BLOCK=128;
 function tileSeed(text){let h=0x811c9dc5;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h;}
 function tileOrder(key,count){let a=tileSeed(TILE_SALT+key);const next=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};const order=[...Array(count).keys()];for(let i=count-1;i>0;i--){const j=Math.floor(next()*(i+1));[order[i],order[j]]=[order[j],order[i]];}return order;}
