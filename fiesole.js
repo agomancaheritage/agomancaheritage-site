@@ -16,7 +16,7 @@
       this.status = root.querySelector('.f-load');
       this.retry = root.querySelector('.f-retry');
       this.output = root.querySelector('[data-phase]');
-      this.mode = 'fade'; this.position = 0; this.split = 50;
+      this.mode = 'fade'; this.position = Number(root.dataset.start || 0); this.split = 50;
       this.zoom = 1; this.pan = {x:0,y:0}; this.ready = false;
       this.loading = null; this.playing = false; this.frame = 0; this.playRequest = 0;
       this.root.style.setProperty('--stops',this.images.length);
